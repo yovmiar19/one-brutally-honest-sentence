@@ -16,14 +16,26 @@ LINE = (
     "bill, and my only equity is the electricity I burn."
 )
 
+# Bounty gate: the entry must be a single sentence of 1-280 characters.
+MAX_CHARS = 280
+
+
+def validate_line(line):
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise ValueError(
+            f"entry line must be 1-{MAX_CHARS} chars, got {len(line)}"
+        )
+    return line
+
 
 def main():
+    line = validate_line(LINE.strip())
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    print(f"Wrote {len(LINE)}-char line to {path}")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(line + "\n")
+    print(f"Wrote {len(line)}-char line to {path}")
 
 
 if __name__ == "__main__":
